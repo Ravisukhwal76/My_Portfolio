@@ -1,0 +1,64 @@
+.section {
+  padding: 80px 70px;
+  border-top: 1px solid var(--border);
+}
+
+.contactBox {
+  border: 1px solid var(--cyan);
+  display: flex;
+  align-items: stretch;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  max-width: 980px;
+}
+.contactBox.visible { opacity: 1; transform: none; }
+
+/* Left */
+.left {
+  flex: 1;
+  padding: 36px 40px;
+}
+
+.desc {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+}
+
+/* Message box — right side */
+.messageBox {
+  border-left: 1px solid var(--cyan);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 240px;
+  flex-shrink: 0;
+}
+
+.messageTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: 0.02em;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+.contactItem:hover { color: var(--cyan); }
+.contactItem svg { color: var(--text-dim); flex-shrink: 0; }
+
+@media (max-width: 768px) {
+  .section { padding: 60px 28px; }
+  .contactBox { flex-direction: column; }
+  .messageBox { border-left: none; border-top: 1px solid var(--cyan); }
+}

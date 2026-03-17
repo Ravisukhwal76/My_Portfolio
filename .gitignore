@@ -1,0 +1,14 @@
+# node modules
+node_modules/
+
+# logs
+*.log
+
+# environment variables
+.env
+
+# build folder
+dist/
+
+# OS files
+.DS_Store

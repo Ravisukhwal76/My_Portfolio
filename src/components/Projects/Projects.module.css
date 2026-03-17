@@ -1,0 +1,131 @@
+.section {
+  padding: 80px 70px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.viewAll {
+  font-size: 14px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.viewAll:hover { color: var(--text-bright); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Card */
+.card {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s;
+}
+.card:hover { border-color: var(--purple); }
+.card.visible { opacity: 1; transform: none; }
+
+/* Preview */
+.preview {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.previewInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.previewEmoji {
+  font-size: 48px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+}
+
+.previewTitle {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Tech */
+.tech {
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  min-height: 42px;
+}
+
+.techTag {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+}
+
+/* Info */
+.info {
+  padding: 16px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: 0.01em;
+}
+
+.desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.btn {
+  border: 1px solid var(--purple);
+  color: var(--text-bright);
+  padding: 7px 16px;
+  font-size: 13px;
+  font-family: var(--font);
+  letter-spacing: 0.04em;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover {
+  background: var(--purple);
+  color: #fff;
+}
+
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .section { padding: 60px 28px; }
+  .grid { grid-template-columns: 1fr; }
+}

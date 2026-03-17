@@ -1,0 +1,29 @@
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: var(--sidebar-w);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+  gap: 24px;
+  z-index: 100;
+  background: var(--bg);
+}
+
+.topBorder {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  border-bottom: 1px solid var(--border);
+}
+
+.icon {
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, transform 0.2s;
+}
+.icon:hover { color: var(--text-bright); transform: translateX(2px); }

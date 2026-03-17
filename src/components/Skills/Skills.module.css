@@ -1,0 +1,114 @@
+.section {
+  padding: 80px 70px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Layout: decorations left | boxes right ── */
+.body {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/* ── Left decoration panel ── */
+.decorations {
+  position: relative;
+  width: 300px;
+  flex-shrink: 0;
+  height: 280px;
+}
+
+.dots1 { position: absolute; top: 16px;  left: 16px; }
+.geo1  { position: absolute; top: 8px;   left: 110px; width: 70px; height: 70px; }
+.dots2 { position: absolute; top: 120px; left: 140px; }
+.geo2  { position: absolute; top: 100px; left: 16px;  width: 130px; height: 130px; }
+.geo3  { position: absolute; top: 155px; left: 190px; width: 60px;  height: 60px; }
+
+/* ── Skill boxes grid ── */
+.boxes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+
+/* Animate in on scroll */
+.boxes .box {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.boxes.visible .box {
+  opacity: 1;
+  transform: none;
+}
+
+/* Individual box */
+.box {
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s;
+}
+.box:hover {
+  border-color: var(--purple);
+}
+
+.boxTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Tags inside each box */
+.boxItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--text);
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  padding: 2px 0;
+  transition: color 0.2s;
+}
+
+.tag::before {
+  content: '▸ ';
+  color: var(--purple);
+  font-size: 10px;
+}
+
+.tag:hover {
+  color: var(--text-bright);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .boxes { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1000px) {
+  .body { flex-direction: column; }
+  .decorations { display: none; }
+  .boxes { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 60px 28px; }
+  .boxes { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .boxes { grid-template-columns: 1fr; }
+}
